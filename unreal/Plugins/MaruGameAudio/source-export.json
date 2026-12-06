@@ -2,7 +2,7 @@
   "format": "maru-unreal-game-source/v1",
   "moduleId": "com.maruaudio.engine-synth",
   "platform": "macOS-arm64",
-  "binarySha256": "ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8",
+  "binarySha256": "aca60c57f43d0faf979e080abd64861f47bf369e11b23d2f6d640412f796ee94",
   "metadataSha256": "942aba1193cc78f943589f2b3344e8f36364b2261f38bf39fd18e160001c0661",
   "sourceApi": "USynthComponent/CreateSoundGenerator/ISoundGenerator",
   "blueprint": {

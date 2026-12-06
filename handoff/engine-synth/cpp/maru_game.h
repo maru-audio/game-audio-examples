@@ -8,6 +8,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+// Bumped on any incompatible change to this interface; maru_game_abi_version()
+// returns it.
+#define MARU_GAME_ABI_VERSION 1
 typedef struct MaruGame MaruGame;
 // One library per project and platform contains every module the project uses.
 // Module-indexed calls address any of them; the unindexed metadata and create

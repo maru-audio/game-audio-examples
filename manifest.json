@@ -8,7 +8,7 @@
   },
   "library": {
     "name": "MaruGame_engine_synth.dylib",
-    "sha256": "ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8",
+    "sha256": "aca60c57f43d0faf979e080abd64861f47bf369e11b23d2f6d640412f796ee94",
     "platform": "macOS-arm64"
   },
   "engines": {
@@ -27,10 +27,10 @@
     }
   },
   "libraries": {
-    "unity/Assets/Maru/EngineSynth/Plugins/macOS/MaruGame_engine_synth.dylib": "ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8",
-    "unreal/Plugins/MaruGameAudio/Binaries/Mac/MaruGame_engine_synth.dylib": "ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8",
-    "godot/addons/maru/bin/MaruGame_engine_synth.dylib": "ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8",
-    "godot/addons/maru/bin/libmaru_godot_engine_synth.macos.template_debug.arm64.dylib": "366629cac57bf8e7608658c96457f9ba46fd01d4a9518da5f14daa7cd9bea5d0"
+    "unity/Assets/Maru/EngineSynth/Plugins/macOS/MaruGame_engine_synth.dylib": "aca60c57f43d0faf979e080abd64861f47bf369e11b23d2f6d640412f796ee94",
+    "unreal/Plugins/MaruGameAudio/Binaries/Mac/MaruGame_engine_synth.dylib": "aca60c57f43d0faf979e080abd64861f47bf369e11b23d2f6d640412f796ee94",
+    "godot/addons/maru/bin/MaruGame_engine_synth.dylib": "aca60c57f43d0faf979e080abd64861f47bf369e11b23d2f6d640412f796ee94",
+    "godot/addons/maru/bin/libmaru_godot_engine_synth.macos.template_debug.arm64.dylib": "eb1d36b82298f62d98f7bc309dfc9ee9adffe02dfbf868dd4a0045ac6942caec"
   },
   "license": "source-available, all rights reserved, licence to be decided"
 }

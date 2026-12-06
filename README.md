@@ -5,9 +5,13 @@ engines. Each folder is a small project that plays **Engine Synth**, a car
 engine built from synthesis, with gas and brake keys and a switch between
 listening positions (exhaust, engine bay, cabin, pass-by).
 
-Every engine runs the same compiled Maru Processor, `MaruGame_engine_synth.dylib`, through
-one C interface. Unity, Unreal and Godot only supply audio buffers and
-gameplay values; the sound is identical in all three.
+Every engine runs the same compiled Maru sound, `MaruGame_engine_synth.dylib`. Unity,
+Unreal and Godot only supply audio buffers and gameplay values; the sound is
+identical in all three.
+
+Maru's game engine support is experimental. To use it in your own game,
+[write to us](https://maru.audio/contact) with your engine and version, your
+target platforms, the sound you want and the gameplay values you can send.
 
 | Engine | Folder | Tested with | Open |
 | --- | --- | --- | --- |
@@ -50,7 +54,7 @@ speed.
 The projects are generated from the Maru workspace; please report problems
 rather than sending changes to the generated files. `manifest.json` records
 the module (com.maruaudio.engine-synth 0.0.1), the library's SHA-256
-(`ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8`) and the engines each project was checked with.
+(`aca60c57f43d0faf979e080abd64861f47bf369e11b23d2f6d640412f796ee94`) and the engines each project was checked with.
 
 Copyright maru-audio, all rights reserved. The repository is source-available
 while its licence is decided; see [LICENSE.md](LICENSE.md).
