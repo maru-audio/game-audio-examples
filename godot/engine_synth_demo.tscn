@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://engine_synth_demo.gd" id="1_demo"]
+
+[node name="EngineSynthDemo" type="Node2D"]
+script = ExtResource("1_demo")
+
+[node name="Engine" type="AudioStreamPlayer" parent="."]
+
+[node name="Maru" type="MaruGameSource" parent="Engine"]
+module_id = "com.maruaudio.engine-synth"
+autoplay = false

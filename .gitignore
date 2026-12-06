@@ -1,0 +1,28 @@
+.DS_Store
+
+# Unity
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Bb]uild/
+unity/Packages/packages-lock.json
+unity/*.csproj
+unity/*.sln
+unity/*.slnx
+
+# Unreal: build output, except the Maru project library the plugin links
+unreal/Binaries/
+unreal/Intermediate/
+unreal/Saved/
+unreal/DerivedDataCache/
+unreal/Plugins/MaruGameAudio/Intermediate/
+unreal/Plugins/MaruGameAudio/Binaries/*
+!unreal/Plugins/MaruGameAudio/Binaries/Mac/
+unreal/Plugins/MaruGameAudio/Binaries/Mac/*
+!unreal/Plugins/MaruGameAudio/Binaries/Mac/MaruGame_*.dylib
+
+# Godot
+godot/.godot/*
+!godot/.godot/extension_list.cfg

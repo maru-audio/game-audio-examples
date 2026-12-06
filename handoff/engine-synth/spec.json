@@ -1,0 +1,869 @@
+{
+  "format": "maru-game-handoff/v1",
+  "project": "engine-synth",
+  "naming": "Parameter path is the stable ID. C#, C++ and Blueprint: PascalCase of the path (car.rpm → CarRpm); GDScript: snake_case (car_rpm); TypeScript: camelCase (carRpm). Enum options: PascalCase of the label, CONSTANT_CASE in GDScript. Integer controls step by 1 with integer bounds.",
+  "collections": [
+    {
+      "id": "engine-synth",
+      "sounds": [
+        {
+          "id": "engine-synth",
+          "moduleId": "com.maruaudio.engine-synth",
+          "name": "Engine Synth",
+          "version": "0.0.1",
+          "kind": "source",
+          "notes": true,
+          "types": {
+            "csharp": "Maru.GameAudio.Modules.EngineSynthControls",
+            "cpp": "maru::engine_synth::Controls",
+            "gdscript": "EngineSynthControls",
+            "typescript": "EngineSynthControls"
+          },
+          "controls": [
+            {
+              "path": "drive.mode",
+              "label": "Mode",
+              "group": "Car",
+              "tier": "primary",
+              "type": "enum",
+              "min": 0,
+              "max": 2,
+              "step": null,
+              "default": 1,
+              "unit": null,
+              "display": null,
+              "description": "Who drives: Game follows RPM, throttle, gear and speed sent from outside, Drive takes the pedals, Auto lap plays a repeatable lap.",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Game"
+                },
+                {
+                  "value": 1,
+                  "label": "Drive"
+                },
+                {
+                  "value": 2,
+                  "label": "Auto lap"
+                }
+              ],
+              "names": {
+                "csharp": "DriveMode",
+                "cpp": "DriveMode",
+                "blueprint": "DriveMode",
+                "gdscript": "drive_mode",
+                "typescript": "driveMode"
+              }
+            },
+            {
+              "path": "car.rpm",
+              "label": "RPM",
+              "group": "Car",
+              "tier": "primary",
+              "type": "float",
+              "min": 600,
+              "max": 9000,
+              "step": null,
+              "default": 900,
+              "unit": "rpm",
+              "display": null,
+              "description": "Engine speed in revolutions per minute: the pitch and pulse rate of the firing; driven by the car model outside Game mode.",
+              "options": null,
+              "names": {
+                "csharp": "CarRpm",
+                "cpp": "CarRpm",
+                "blueprint": "CarRpm",
+                "gdscript": "car_rpm",
+                "typescript": "carRpm"
+              }
+            },
+            {
+              "path": "car.throttle",
+              "label": "Throttle",
+              "group": "Car",
+              "tier": "primary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "How far the accelerator is pressed: more load, louder and harsher; lifting off brings pops and engine braking.",
+              "options": null,
+              "names": {
+                "csharp": "CarThrottle",
+                "cpp": "CarThrottle",
+                "blueprint": "CarThrottle",
+                "gdscript": "car_throttle",
+                "typescript": "carThrottle"
+              }
+            },
+            {
+              "path": "car.gear",
+              "label": "Gear",
+              "group": "Car",
+              "tier": "secondary",
+              "type": "int",
+              "min": 0,
+              "max": 6,
+              "step": 1,
+              "default": 1,
+              "unit": null,
+              "display": null,
+              "description": "The selected gear, 0 for neutral; sets how road speed and engine speed relate.",
+              "options": null,
+              "names": {
+                "csharp": "CarGear",
+                "cpp": "CarGear",
+                "blueprint": "CarGear",
+                "gdscript": "car_gear",
+                "typescript": "carGear"
+              }
+            },
+            {
+              "path": "engine.cylinders",
+              "label": "Cylinders",
+              "group": "Engine",
+              "tier": "primary",
+              "type": "int",
+              "min": 2,
+              "max": 8,
+              "step": 1,
+              "default": 4,
+              "unit": null,
+              "display": null,
+              "description": "How many cylinders fire per cycle, which sets the pulse rate and the character of the burble.",
+              "options": null,
+              "names": {
+                "csharp": "EngineCylinders",
+                "cpp": "EngineCylinders",
+                "blueprint": "EngineCylinders",
+                "gdscript": "engine_cylinders",
+                "typescript": "engineCylinders"
+              }
+            },
+            {
+              "path": "engine.rough",
+              "label": "Roughness",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.37,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "Uneven firing and cylinder-to-cylinder variation, from smooth to lumpy.",
+              "options": null,
+              "names": {
+                "csharp": "EngineRough",
+                "cpp": "EngineRough",
+                "blueprint": "EngineRough",
+                "gdscript": "engine_rough",
+                "typescript": "engineRough"
+              }
+            },
+            {
+              "path": "engine.pipe",
+              "label": "Exhaust pipe",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.89,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "The mid-pipe length, from short to long, which moves where the exhaust resonances fall.",
+              "options": null,
+              "names": {
+                "csharp": "EnginePipe",
+                "cpp": "EnginePipe",
+                "blueprint": "EnginePipe",
+                "gdscript": "engine_pipe",
+                "typescript": "enginePipe"
+              }
+            },
+            {
+              "path": "engine.redline",
+              "label": "Redline",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "float",
+              "min": 4500,
+              "max": 9000,
+              "step": 100,
+              "default": 8200,
+              "unit": "rpm",
+              "display": null,
+              "description": "Where the automatic gearbox shifts and the engine stops revving higher.",
+              "options": null,
+              "names": {
+                "csharp": "EngineRedline",
+                "cpp": "EngineRedline",
+                "blueprint": "EngineRedline",
+                "gdscript": "engine_redline",
+                "typescript": "engineRedline"
+              }
+            },
+            {
+              "path": "engine.crackle",
+              "label": "Crackle",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.4,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "How often unburnt fuel pops in the exhaust when you lift off the throttle (afterfire).",
+              "options": null,
+              "names": {
+                "csharp": "EngineCrackle",
+                "cpp": "EngineCrackle",
+                "blueprint": "EngineCrackle",
+                "gdscript": "engine_crackle",
+                "typescript": "engineCrackle"
+              }
+            },
+            {
+              "path": "listener.distance",
+              "label": "Distance",
+              "group": "Listener",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.44,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "How far away you hear the car: quieter and darker further away.",
+              "options": null,
+              "names": {
+                "csharp": "ListenerDistance",
+                "cpp": "ListenerDistance",
+                "blueprint": "ListenerDistance",
+                "gdscript": "listener_distance",
+                "typescript": "listenerDistance"
+              }
+            },
+            {
+              "path": "mix.exhaust",
+              "label": "Exhaust",
+              "group": "Mix",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 1,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "Level of the exhaust in the mix.",
+              "options": null,
+              "names": {
+                "csharp": "MixExhaust",
+                "cpp": "MixExhaust",
+                "blueprint": "MixExhaust",
+                "gdscript": "mix_exhaust",
+                "typescript": "mixExhaust"
+              }
+            },
+            {
+              "path": "mix.intake",
+              "label": "Intake",
+              "group": "Mix",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.45,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "Level of the intake roar and induction sounds in the mix.",
+              "options": null,
+              "names": {
+                "csharp": "MixIntake",
+                "cpp": "MixIntake",
+                "blueprint": "MixIntake",
+                "gdscript": "mix_intake",
+                "typescript": "mixIntake"
+              }
+            },
+            {
+              "path": "mix.mechanical",
+              "label": "Mechanical",
+              "group": "Mix",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.62,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "Level of the valvetrain, block and gearbox noise in the mix.",
+              "options": null,
+              "names": {
+                "csharp": "MixMechanical",
+                "cpp": "MixMechanical",
+                "blueprint": "MixMechanical",
+                "gdscript": "mix_mechanical",
+                "typescript": "mixMechanical"
+              }
+            },
+            {
+              "path": "master.level",
+              "label": "Level",
+              "group": "Output",
+              "tier": "primary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.7,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "The overall output level.",
+              "options": null,
+              "names": {
+                "csharp": "MasterLevel",
+                "cpp": "MasterLevel",
+                "blueprint": "MasterLevel",
+                "gdscript": "master_level",
+                "typescript": "masterLevel"
+              }
+            },
+            {
+              "path": "car.speed",
+              "label": "Speed",
+              "group": "Car",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 300,
+              "step": null,
+              "default": 0,
+              "unit": "km/h",
+              "display": null,
+              "description": "Road speed in km/h, which drives tyre and wind noise and the pass-by Doppler shift.",
+              "options": null,
+              "names": {
+                "csharp": "CarSpeed",
+                "cpp": "CarSpeed",
+                "blueprint": "CarSpeed",
+                "gdscript": "car_speed",
+                "typescript": "carSpeed"
+              }
+            },
+            {
+              "path": "engine.layout",
+              "label": "Layout",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "enum",
+              "min": 0,
+              "max": 3,
+              "step": null,
+              "default": 1,
+              "unit": null,
+              "display": null,
+              "description": "Inline, cross-plane V (the V8 burble), flat-plane V (a high scream) or boxer (an unequal-header rumble).",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Inline"
+                },
+                {
+                  "value": 1,
+                  "label": "V cross-plane"
+                },
+                {
+                  "value": 2,
+                  "label": "V flat-plane"
+                },
+                {
+                  "value": 3,
+                  "label": "Boxer"
+                }
+              ],
+              "names": {
+                "csharp": "EngineLayout",
+                "cpp": "EngineLayout",
+                "blueprint": "EngineLayout",
+                "gdscript": "engine_layout",
+                "typescript": "engineLayout"
+              }
+            },
+            {
+              "path": "engine.induction",
+              "label": "Induction",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "enum",
+              "min": 0,
+              "max": 2,
+              "step": null,
+              "default": 1,
+              "unit": null,
+              "display": null,
+              "description": "Natural aspiration, a turbo with lag, whistle and blow-off, or a whining supercharger.",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Natural"
+                },
+                {
+                  "value": 1,
+                  "label": "Turbo"
+                },
+                {
+                  "value": 2,
+                  "label": "Supercharger"
+                }
+              ],
+              "names": {
+                "csharp": "EngineInduction",
+                "cpp": "EngineInduction",
+                "blueprint": "EngineInduction",
+                "gdscript": "engine_induction",
+                "typescript": "engineInduction"
+              }
+            },
+            {
+              "path": "engine.muffler",
+              "label": "Muffler",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.91,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "From a straight, loud pipe to a quiet stock muffler.",
+              "options": null,
+              "names": {
+                "csharp": "EngineMuffler",
+                "cpp": "EngineMuffler",
+                "blueprint": "EngineMuffler",
+                "gdscript": "engine_muffler",
+                "typescript": "engineMuffler"
+              }
+            },
+            {
+              "path": "engine.cold",
+              "label": "Cold start",
+              "group": "Engine",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "A cold start: the starter cranks and the engine catches to a fast, lumpy idle.",
+              "options": null,
+              "names": {
+                "csharp": "EngineCold",
+                "cpp": "EngineCold",
+                "blueprint": "EngineCold",
+                "gdscript": "engine_cold",
+                "typescript": "engineCold"
+              }
+            },
+            {
+              "path": "listener.view",
+              "label": "Listener",
+              "group": "Listener",
+              "tier": "primary",
+              "type": "enum",
+              "min": 0,
+              "max": 3,
+              "step": null,
+              "default": 0,
+              "unit": null,
+              "display": null,
+              "description": "Where you listen from: behind the exhaust, the engine bay, the cabin or trackside as the car passes.",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Exhaust"
+                },
+                {
+                  "value": 1,
+                  "label": "Engine bay"
+                },
+                {
+                  "value": 2,
+                  "label": "Cabin"
+                },
+                {
+                  "value": 3,
+                  "label": "Pass-by"
+                }
+              ],
+              "names": {
+                "csharp": "ListenerView",
+                "cpp": "ListenerView",
+                "blueprint": "ListenerView",
+                "gdscript": "listener_view",
+                "typescript": "listenerView"
+              }
+            },
+            {
+              "path": "mix.road",
+              "label": "Road and wind",
+              "group": "Mix",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "Level of the tyre and wind noise in the mix.",
+              "options": null,
+              "names": {
+                "csharp": "MixRoad",
+                "cpp": "MixRoad",
+                "blueprint": "MixRoad",
+                "gdscript": "mix_road",
+                "typescript": "mixRoad"
+              }
+            },
+            {
+              "path": "exhaust.header",
+              "label": "Headers",
+              "group": "Exhaust",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0.3,
+              "max": 1.2,
+              "step": null,
+              "default": 0.66,
+              "unit": "m",
+              "display": null,
+              "description": "Length of the header pipes from each cylinder to the collector, which sets the lowest exhaust resonances.",
+              "options": null,
+              "names": {
+                "csharp": "ExhaustHeader",
+                "cpp": "ExhaustHeader",
+                "blueprint": "ExhaustHeader",
+                "gdscript": "exhaust_header",
+                "typescript": "exhaustHeader"
+              }
+            },
+            {
+              "path": "exhaust.chamber",
+              "label": "Muffler length",
+              "group": "Exhaust",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0.2,
+              "max": 0.9,
+              "step": null,
+              "default": 0.9,
+              "unit": "m",
+              "display": null,
+              "description": "Length of the muffler body, which moves the resonances it adds and absorbs.",
+              "options": null,
+              "names": {
+                "csharp": "ExhaustChamber",
+                "cpp": "ExhaustChamber",
+                "blueprint": "ExhaustChamber",
+                "gdscript": "exhaust_chamber",
+                "typescript": "exhaustChamber"
+              }
+            },
+            {
+              "path": "exhaust.tail",
+              "label": "Tailpipe",
+              "group": "Exhaust",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0.15,
+              "max": 1.5,
+              "step": null,
+              "default": 1.5,
+              "unit": "m",
+              "display": null,
+              "description": "Length of the tailpipe after the muffler, which sets the last resonance before the sound radiates.",
+              "options": null,
+              "names": {
+                "csharp": "ExhaustTail",
+                "cpp": "ExhaustTail",
+                "blueprint": "ExhaustTail",
+                "gdscript": "exhaust_tail",
+                "typescript": "exhaustTail"
+              }
+            },
+            {
+              "path": "exhaust.bore",
+              "label": "Pipe bore",
+              "group": "Exhaust",
+              "tier": "secondary",
+              "type": "float",
+              "min": 35,
+              "max": 90,
+              "step": null,
+              "default": 90,
+              "unit": "mm",
+              "display": null,
+              "description": "The pipe's diameter: a wide bore radiates lower and loses less to the walls; a narrow one sounds tighter and more damped.",
+              "options": null,
+              "names": {
+                "csharp": "ExhaustBore",
+                "cpp": "ExhaustBore",
+                "blueprint": "ExhaustBore",
+                "gdscript": "exhaust_bore",
+                "typescript": "exhaustBore"
+              }
+            },
+            {
+              "path": "listener.space",
+              "label": "Space",
+              "group": "Listener",
+              "tier": "secondary",
+              "type": "enum",
+              "min": 0,
+              "max": 3,
+              "step": null,
+              "default": 2,
+              "unit": null,
+              "display": null,
+              "description": "The surroundings: open air, a city street, a concrete garage or a tunnel, with their echoes and tail.",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Open"
+                },
+                {
+                  "value": 1,
+                  "label": "Street"
+                },
+                {
+                  "value": 2,
+                  "label": "Garage"
+                },
+                {
+                  "value": 3,
+                  "label": "Tunnel"
+                }
+              ],
+              "names": {
+                "csharp": "ListenerSpace",
+                "cpp": "ListenerSpace",
+                "blueprint": "ListenerSpace",
+                "gdscript": "listener_space",
+                "typescript": "listenerSpace"
+              }
+            },
+            {
+              "path": "mix.space",
+              "label": "Space amount",
+              "group": "Mix",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0.5,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "How much of the echoes and reverb of the chosen space you hear.",
+              "options": null,
+              "names": {
+                "csharp": "MixSpace",
+                "cpp": "MixSpace",
+                "blueprint": "MixSpace",
+                "gdscript": "mix_space",
+                "typescript": "mixSpace"
+              }
+            },
+            {
+              "path": "car.brake",
+              "label": "Brake",
+              "group": "Car",
+              "tier": "secondary",
+              "type": "float",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0,
+              "unit": "fraction",
+              "display": "percent",
+              "description": "How hard the brake is pressed in Drive mode, slowing the car and dropping the revs.",
+              "options": null,
+              "names": {
+                "csharp": "CarBrake",
+                "cpp": "CarBrake",
+                "blueprint": "CarBrake",
+                "gdscript": "car_brake",
+                "typescript": "carBrake"
+              }
+            },
+            {
+              "path": "drive.gearbox",
+              "label": "Gearbox",
+              "group": "Car",
+              "tier": "secondary",
+              "type": "enum",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0,
+              "unit": null,
+              "display": null,
+              "description": "Automatic changes gear for you; Manual leaves gear changes to you.",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Automatic"
+                },
+                {
+                  "value": 1,
+                  "label": "Manual"
+                }
+              ],
+              "names": {
+                "csharp": "DriveGearbox",
+                "cpp": "DriveGearbox",
+                "blueprint": "DriveGearbox",
+                "gdscript": "drive_gearbox",
+                "typescript": "driveGearbox"
+              }
+            },
+            {
+              "path": "listener.detail",
+              "label": "Detail",
+              "group": "Listener",
+              "tier": "secondary",
+              "type": "enum",
+              "min": 0,
+              "max": 1,
+              "step": null,
+              "default": 0,
+              "unit": null,
+              "display": null,
+              "description": "Full models the whole car. Far is a cheaper mono car for distant traffic: one exhaust bank, no cabin, valvetrain, whines or wind, and no echoes or reverb tail of its own.",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Full"
+                },
+                {
+                  "value": 1,
+                  "label": "Far"
+                }
+              ],
+              "names": {
+                "csharp": "ListenerDetail",
+                "cpp": "ListenerDetail",
+                "blueprint": "ListenerDetail",
+                "gdscript": "listener_detail",
+                "typescript": "listenerDetail"
+              }
+            }
+          ],
+          "presets": [
+            {
+              "id": "garage-turbo",
+              "name": "Garage turbo"
+            },
+            {
+              "id": "hatchback",
+              "name": "Hot hatch"
+            },
+            {
+              "id": "v8",
+              "name": "V8 muscle"
+            },
+            {
+              "id": "twin",
+              "name": "Twin-cylinder bike"
+            },
+            {
+              "id": "six",
+              "name": "Smooth straight six"
+            },
+            {
+              "id": "idle",
+              "name": "Idle at the line"
+            },
+            {
+              "id": "far",
+              "name": "Passing in the distance"
+            },
+            {
+              "id": "rally",
+              "name": "Turbo boxer rally car"
+            },
+            {
+              "id": "blower",
+              "name": "Supercharged V8"
+            },
+            {
+              "id": "flatplane",
+              "name": "Flat-plane V8 supercar"
+            },
+            {
+              "id": "cabin",
+              "name": "Hot hatch, driver's seat"
+            },
+            {
+              "id": "bay",
+              "name": "Under the bonnet"
+            },
+            {
+              "id": "trackside",
+              "name": "V8 trackside pass-by"
+            },
+            {
+              "id": "tunnel",
+              "name": "Flat-plane V8 through a tunnel"
+            },
+            {
+              "id": "street",
+              "name": "Hot hatch down a city street"
+            },
+            {
+              "id": "cold",
+              "name": "Cold start"
+            }
+          ],
+          "quickStart": {
+            "setup": [
+              {
+                "path": "drive.mode",
+                "value": 0,
+                "label": "Game"
+              }
+            ],
+            "live": [
+              "car.rpm",
+              "car.throttle"
+            ]
+          },
+          "snippets": {
+            "unity": "using Maru.GameAudio.Modules;\nusing UnityEngine;\n\npublic class EngineSynthAudio : MonoBehaviour\n{\n    public float rpm = 900f; // 600–9000 rpm\n    public float throttle = 0f; // 0–1 fraction\n    EngineSynthSource sound;\n\n    void Start()\n    {\n        sound = gameObject.AddComponent<EngineSynthSource>(); // adds its AudioSource\n        sound.Controls.DriveMode = EngineSynthDriveMode.Game;\n    }\n\n    void Update()\n    {\n        sound.Controls.CarRpm = rpm;\n        sound.Controls.CarThrottle = throttle;\n    }\n}\n",
+            "unreal": "#include \"MaruEngineSynthComponent.h\"\n\n// In your Actor: UPROPERTY() UMaruEngineSynthComponent* Sound, created in the constructor,\n// and the game values Rpm, Throttle it updates.\nvoid AMyActor::BeginPlay()\n{\n    Super::BeginPlay();\n    Sound->InitialParameters.Add(TEXT(\"drive.mode\"), 0.0); // Game\n    Sound->Start();\n}\n\nvoid AMyActor::Tick(float DeltaSeconds)\n{\n    Super::Tick(DeltaSeconds);\n    Sound->SetCarRpm(Rpm); // 600–9000 rpm\n    Sound->SetCarThrottle(Throttle); // 0–1 fraction\n}\n",
+            "godot": "extends Node\n\n@export var sound: Node # a MaruGameSource node playing Engine Synth\nvar rpm := 900.0 # 600–9000 rpm\nvar throttle := 0.0 # 0–1 fraction\nvar controls: EngineSynthControls\n\nfunc _ready() -> void:\n\tcontrols = EngineSynthControls.new(sound)\n\tcontrols.drive_mode = EngineSynthControls.DriveMode.GAME\n\nfunc _process(_delta: float) -> void:\n\tcontrols.car_rpm = rpm\n\tcontrols.car_throttle = throttle\n",
+            "web": "import { createModulePlayer } from \"@maruaudio/module-player\"\nimport { EngineSynthControls, EngineSynthDriveMode } from \"./engine-synth\"\n\n// definition: the module declaration; releaseUrl: its published browser Release.\nconst player = createModulePlayer({ definition, releaseUrl })\nawait player.start() // after a user gesture\nconst sound = new EngineSynthControls(player)\nsound.driveMode = EngineSynthDriveMode.Game\n\nfunction frame() {\n  sound.carRpm = game.rpm // 600–9000 rpm\n  sound.carThrottle = game.throttle // 0–1 fraction\n  requestAnimationFrame(frame)\n}\nrequestAnimationFrame(frame)\n"
+          }
+        }
+      ]
+    }
+  ],
+  "bank": null
+}

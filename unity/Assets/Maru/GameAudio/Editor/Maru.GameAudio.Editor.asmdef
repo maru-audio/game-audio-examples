@@ -1,0 +1,11 @@
+{
+  "name": "Maru.GameAudio.Editor",
+  "references": [
+    "Maru.GameAudio"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "allowUnsafeCode": false,
+  "autoReferenced": true
+}

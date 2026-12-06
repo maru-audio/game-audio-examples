@@ -1,0 +1,25 @@
+; Engine Synth demo for the Maru Godot GDExtension. build.mjs copies
+; addons/maru/ beside this file.
+
+config_version=5
+
+[application]
+
+config/name="Maru Engine Synth"
+config/description="Engine Synth played by the Maru GDExtension: gas, brake and listening view."
+run/main_scene="res://engine_synth_demo.tscn"
+config/features=PackedStringArray("4.5")
+
+[audio]
+
+driver/mix_rate=48000
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

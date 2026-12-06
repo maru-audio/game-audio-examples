@@ -1,0 +1,12 @@
+{
+  "name": "Maru.GameAudio.EngineSynth.Editor",
+  "references": [
+    "Maru.GameAudio",
+    "Maru.GameAudio.EngineSynth"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "allowUnsafeCode": false,
+  "autoReferenced": true
+}

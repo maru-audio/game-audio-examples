@@ -1,0 +1,22 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.0.1-development",
+  "FriendlyName": "Maru Game Audio",
+  "Description": "Plays one canonical Maru Processor as an Unreal audio source over the shared Maru game C ABI, with a Blueprint API generated from the module. Game banks, Code Sequencer composition and MetaSound are not included.",
+  "Category": "Audio",
+  "CreatedBy": "Maru Audio",
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "SupportedTargetPlatforms": [
+    "Mac"
+  ],
+  "Modules": [
+    {
+      "Name": "MaruGameAudio",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

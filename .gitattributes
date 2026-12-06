@@ -1,0 +1,5 @@
+* text=auto
+*.dylib binary
+*.umap binary
+*.unity text eol=lf
+*.meta text eol=lf

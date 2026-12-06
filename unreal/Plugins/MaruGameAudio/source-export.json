@@ -1,0 +1,318 @@
+{
+  "format": "maru-unreal-game-source/v1",
+  "moduleId": "com.maruaudio.engine-synth",
+  "platform": "macOS-arm64",
+  "binarySha256": "ef658dd6b09522434f6087c95502ccbde9d090232ebf85a71214220ebbfddff8",
+  "metadataSha256": "942aba1193cc78f943589f2b3344e8f36364b2261f38bf39fd18e160001c0661",
+  "sourceApi": "USynthComponent/CreateSoundGenerator/ISoundGenerator",
+  "blueprint": {
+    "componentClass": "UMaruEngineSynthComponent",
+    "presetEnum": "EMaruEngineSynthPreset",
+    "parameters": [
+      {
+        "path": "drive.mode",
+        "setter": "SetDriveMode",
+        "getter": "GetDriveMode",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthDriveMode"
+      },
+      {
+        "path": "car.rpm",
+        "setter": "SetCarRpm",
+        "getter": "GetCarRpm",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "car.throttle",
+        "setter": "SetCarThrottle",
+        "getter": "GetCarThrottle",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "car.gear",
+        "setter": "SetCarGear",
+        "getter": "GetCarGear",
+        "kind": "int",
+        "enumType": null
+      },
+      {
+        "path": "engine.cylinders",
+        "setter": "SetEngineCylinders",
+        "getter": "GetEngineCylinders",
+        "kind": "int",
+        "enumType": null
+      },
+      {
+        "path": "engine.rough",
+        "setter": "SetEngineRough",
+        "getter": "GetEngineRough",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "engine.pipe",
+        "setter": "SetEnginePipe",
+        "getter": "GetEnginePipe",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "engine.redline",
+        "setter": "SetEngineRedline",
+        "getter": "GetEngineRedline",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "engine.crackle",
+        "setter": "SetEngineCrackle",
+        "getter": "GetEngineCrackle",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "listener.distance",
+        "setter": "SetListenerDistance",
+        "getter": "GetListenerDistance",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "mix.exhaust",
+        "setter": "SetMixExhaust",
+        "getter": "GetMixExhaust",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "mix.intake",
+        "setter": "SetMixIntake",
+        "getter": "GetMixIntake",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "mix.mechanical",
+        "setter": "SetMixMechanical",
+        "getter": "GetMixMechanical",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "master.level",
+        "setter": "SetMasterLevel",
+        "getter": "GetMasterLevel",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "car.speed",
+        "setter": "SetCarSpeed",
+        "getter": "GetCarSpeed",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "engine.layout",
+        "setter": "SetEngineLayout",
+        "getter": "GetEngineLayout",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthEngineLayout"
+      },
+      {
+        "path": "engine.induction",
+        "setter": "SetEngineInduction",
+        "getter": "GetEngineInduction",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthEngineInduction"
+      },
+      {
+        "path": "engine.muffler",
+        "setter": "SetEngineMuffler",
+        "getter": "GetEngineMuffler",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "engine.cold",
+        "setter": "SetEngineCold",
+        "getter": "GetEngineCold",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "listener.view",
+        "setter": "SetListenerView",
+        "getter": "GetListenerView",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthListenerView"
+      },
+      {
+        "path": "mix.road",
+        "setter": "SetMixRoad",
+        "getter": "GetMixRoad",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "exhaust.header",
+        "setter": "SetExhaustHeader",
+        "getter": "GetExhaustHeader",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "exhaust.chamber",
+        "setter": "SetExhaustChamber",
+        "getter": "GetExhaustChamber",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "exhaust.tail",
+        "setter": "SetExhaustTail",
+        "getter": "GetExhaustTail",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "exhaust.bore",
+        "setter": "SetExhaustBore",
+        "getter": "GetExhaustBore",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "listener.space",
+        "setter": "SetListenerSpace",
+        "getter": "GetListenerSpace",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthListenerSpace"
+      },
+      {
+        "path": "mix.space",
+        "setter": "SetMixSpace",
+        "getter": "GetMixSpace",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "car.brake",
+        "setter": "SetCarBrake",
+        "getter": "GetCarBrake",
+        "kind": "float",
+        "enumType": null
+      },
+      {
+        "path": "drive.gearbox",
+        "setter": "SetDriveGearbox",
+        "getter": "GetDriveGearbox",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthDriveGearbox"
+      },
+      {
+        "path": "listener.detail",
+        "setter": "SetListenerDetail",
+        "getter": "GetListenerDetail",
+        "kind": "enum",
+        "enumType": "EMaruEngineSynthListenerDetail"
+      }
+    ],
+    "presets": [
+      {
+        "id": "garage-turbo",
+        "enumerator": "GarageTurbo",
+        "label": "Garage turbo"
+      },
+      {
+        "id": "hatchback",
+        "enumerator": "Hatchback",
+        "label": "Hot hatch"
+      },
+      {
+        "id": "v8",
+        "enumerator": "V8",
+        "label": "V8 muscle"
+      },
+      {
+        "id": "twin",
+        "enumerator": "Twin",
+        "label": "Twin-cylinder bike"
+      },
+      {
+        "id": "six",
+        "enumerator": "Six",
+        "label": "Smooth straight six"
+      },
+      {
+        "id": "idle",
+        "enumerator": "Idle",
+        "label": "Idle at the line"
+      },
+      {
+        "id": "far",
+        "enumerator": "Far",
+        "label": "Passing in the distance"
+      },
+      {
+        "id": "rally",
+        "enumerator": "Rally",
+        "label": "Turbo boxer rally car"
+      },
+      {
+        "id": "blower",
+        "enumerator": "Blower",
+        "label": "Supercharged V8"
+      },
+      {
+        "id": "flatplane",
+        "enumerator": "Flatplane",
+        "label": "Flat-plane V8 supercar"
+      },
+      {
+        "id": "cabin",
+        "enumerator": "Cabin",
+        "label": "Hot hatch, driver's seat"
+      },
+      {
+        "id": "bay",
+        "enumerator": "Bay",
+        "label": "Under the bonnet"
+      },
+      {
+        "id": "trackside",
+        "enumerator": "Trackside",
+        "label": "V8 trackside pass-by"
+      },
+      {
+        "id": "tunnel",
+        "enumerator": "Tunnel",
+        "label": "Flat-plane V8 through a tunnel"
+      },
+      {
+        "id": "street",
+        "enumerator": "Street",
+        "label": "Hot hatch down a city street"
+      },
+      {
+        "id": "cold",
+        "enumerator": "Cold",
+        "label": "Cold start"
+      }
+    ],
+    "extras": [
+      "Public/MaruEngineSynthCar.h",
+      "Public/MaruEngineSynthDemoGameMode.h",
+      "Public/MaruEngineSynthDriverComponent.h",
+      "Private/MaruEngineSynthCar.cpp",
+      "Private/MaruEngineSynthDemoGameMode.cpp",
+      "Private/MaruEngineSynthDriverComponent.cpp"
+    ]
+  },
+  "editorQualified": true,
+  "engineBuild": "UE 5.8.4 macOS arm64: Editor build, offline render and Development player pass for Engine Synth",
+  "gameBankExecution": false,
+  "codeSequencerComposition": false
+}

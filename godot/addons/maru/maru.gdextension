@@ -1,0 +1,15 @@
+[configuration]
+
+entry_symbol = "maru_godot_init"
+compatibility_minimum = "4.5"
+reloadable = false
+
+[libraries]
+
+macos.debug.arm64 = "res://addons/maru/bin/libmaru_godot_engine_synth.macos.template_debug.arm64.dylib"
+macos.release.arm64 = "res://addons/maru/bin/libmaru_godot_engine_synth.macos.template_debug.arm64.dylib"
+
+[dependencies]
+
+macos.debug.arm64 = { "res://addons/maru/bin/MaruGame_engine_synth.dylib": "Contents/Frameworks" }
+macos.release.arm64 = { "res://addons/maru/bin/MaruGame_engine_synth.dylib": "Contents/Frameworks" }
